@@ -37,7 +37,7 @@ export const initDataOnStartup = () => {
 export const getLastTaskId = () => {
   let lastId = 0;
   const tasks = fetchData("tasks");
-  if (tasks) {
+  if (tasks.legnth) {
     lastId = tasks[0].id;
   }
   return lastId;
