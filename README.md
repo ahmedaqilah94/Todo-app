@@ -1,120 +1,96 @@
-# Frontend Mentor - Todo app solution
+# Frontend Mentor - Todo App Solution
 
-This is a solution to the [Todo app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
+This is my solution to the [Todo App challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW).
 
-## Table of contents
+The project is a responsive Todo application that allows users to manage their daily tasks, organize their workflow, and customize the interface with light and dark themes.
 
-- [The challenge](#the-challenge)
-- [Screenshot](#screenshot)
-- [Links](#links)
-- [My process](#my-process)
-  - [Built with](#built-with)
-  - [What I learned](#what-i-learned)
+## Table of Contents
+
+- [Overview](#overview)
+  - [The Challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Live Demo](#live-demo)
+- [My Process](#my-process)
+  - [Built With](#built-with)
+  - [Key Features](#key-features)
+  - [What I Learned](#what-i-learned)
+  - [Useful Resources](#useful-resources)
 - [Author](#author)
 
-### The challenge
+## Overview
+
+### The Challenge
 
 Users should be able to:
 
-- View the optimal layout for the app depending on their device's screen size
-- See hover states for all interactive elements on the page
-- Add new todos to the list
-- Mark todos as complete
-- Delete todos from the list
-- Filter by all/active/complete todos
-- Clear all completed todos
-- Toggle light and dark mode
-- **Bonus**: Drag and drop to reorder items on the list
+- View an optimal layout across different screen sizes.
+- See hover states for interactive elements.
+- Add new tasks to the list.
+- Mark tasks as completed.
+- Delete tasks from the list.
+- Filter tasks by All, Active, and Completed.
+- Clear all completed tasks.
+- Toggle between light and dark themes.
+- Drag and drop tasks to reorder the list.
 
 ### Screenshot
 
-![](./Screenshot.png)
+![Todo App Screenshot](./Screenshot.png)
 
-### Links
+### Live Demo
 
-- [Solution URL](https://github.com/ahmedaqilah94/Todo-app)
-- [Live Site URL](https://ahmedaqilah94.github.io/Todo-app/)
+- **Live Site:** [View Live Demo](https://ahmedaqilah94.github.io/Todo-app/)
+- **GitHub Repository:** [View Source Code](https://github.com/ahmedaqilah94/Todo-app)
+- **Frontend Mentor:** [View Challenge](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW)
 
-### Built with
+## My Process
 
-- Semantic HTML5 markup
-- CSS custom properties
+### Built With
+
+- Semantic HTML5
+- CSS3 Custom Properties
 - Flexbox
 - CSS Grid
-- Mobile-first workflow
-- JS library
-- Sass
+- JavaScript (ES6+)
+- Sass (SCSS)
 - Vite
+- Responsive Web Design
+- Mobile-first Workflow
 
-### What I learned
+### Key Features
 
-```css
-.checkbox {
-  width: 20px;
-  height: 20px;
-  border: solid 1px var(--border-color);
-  border-radius: 50%;
-  transition: var(--transition-time);
+- **Task Management:** Add, complete, and delete tasks.
+- **Task Filtering:** Filter tasks by All, Active, and Completed.
+- **Drag & Drop:** Reorder tasks with an interactive drag-and-drop experience.
+- **Persistent Storage:** Save tasks and their order in the browser.
+- **Theme Switching:** Toggle between light and dark modes.
+- **Responsive Design:** Optimized layout for mobile and desktop screens.
 
-  &:hover {
-    background-image:
-      linear-gradient(var(--bg-tasks-color)), var(--bg-linear-gradient);
-    background-origin: border-box;
-    background-clip: content-box, border-box;
-    border: 1px solid transparent;
-  }
-  &.checked {
-    background:
-      url(./images/icon-check.svg) no-repeat,
-      var(--bg-linear-gradient);
-    background-position: center;
-  }
-}
-```
+### What I Learned
 
-```js
-const saveTasksMovementToDataB = () => {
-  let tasks = [];
-  getTasksElement().forEach((element) => {
-    const taskValue = element.textContent.trim();
-    const taskId = element.id;
-    const taskIsCompleted =
-      element.firstElementChild.classList.contains("checked");
-    const task = {
-      value: taskValue,
-      isCompleted: taskIsCompleted,
-      id: taskId,
-    };
-    tasks.push(task);
-  });
-  saveToDataB("tasks", tasks);
-};
+Working on this project helped me strengthen my JavaScript skills and gain practical experience with DOM manipulation and browser APIs.
 
-taskListElement.addEventListener("dragover", (e) => {
-  e.preventDefault();
-  const targetTask = e.target.closest(".task");
-  if (!targetTask) return;
-  const rect = targetTask.getBoundingClientRect();
-  const middle = rect.top + rect.height / 2;
-  if (e.clientY < middle) {
-    taskListElement.insertBefore(draggedTask, targetTask);
-    draggedTask.classList.add("dragging");
-  } else {
-    taskListElement.insertBefore(draggedTask, targetTask.nextSibling);
-    draggedTask.classList.add("dragging");
-  }
-  saveTasksMovementToDataB();
-});
-taskListElement.addEventListener("drop", () => {
-  draggedTask.classList.remove("dragging");
-});
-```
+Some of the key concepts I practiced include:
 
-### Useful resources
+- Managing application data and keeping the UI synchronized with stored tasks.
+- Using `localStorage` to persist tasks and their completion status.
+- Implementing drag-and-drop functionality using native browser events.
+- Reordering DOM elements dynamically with `insertBefore()`.
+- Handling event delegation using `closest()`.
+- Using `getBoundingClientRect()` to determine the drop position.
+- Creating custom checkbox interactions with CSS gradients and pseudo-states.
+- Managing light and dark themes using CSS custom properties.
+- Building responsive layouts with Flexbox and CSS Grid.
 
-- [Almadrasa](https://www.almdrasa.com/) - This is an amazing deploma which helped me finally understand HTML CSS JS .
+One of the most interesting challenges was implementing drag-and-drop functionality while keeping the task order synchronized with `localStorage`, ensuring that the new order remains available after refreshing the page.
+
+### Useful Resources
+
+- [Almdrasa](https://www.almdrasa.com/) - An Arabic learning platform that helped me build a strong foundation in HTML, CSS, and JavaScript.
+- [MDN Web Docs](https://developer.mozilla.org/) - A valuable reference for JavaScript, DOM manipulation, browser APIs, and CSS.
+- [Frontend Mentor](https://www.frontendmentor.io/) - A great platform for improving frontend development skills through practical projects.
 
 ## Author
 
-- Github - [Ahmed Aqilah](https://github.com/ahmedaqilah94)
-- Frontend Mentor - [@ahmedaqilah94](https://www.frontendmentor.io/profile/ahmedaqilah94)
+- **GitHub:** [Ahmed Aqilah](https://github.com/ahmedaqilah94)
+- **Frontend Mentor:** [@ahmedaqilah94](https://www.frontendmentor.io/profile/ahmedaqilah94)
