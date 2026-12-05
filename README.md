@@ -32,8 +32,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [https://github.com/ahmedaqilah94/Todo-app]()
-- Live Site URL: [https://ahmedaqilah94.github.io/Todo-app/]()
+- [Solution URL](https://github.com/ahmedaqilah94/Todo-app)
+- [Live Site URL](https://ahmedaqilah94.github.io/Todo-app/)
 
 ### Built with
 
